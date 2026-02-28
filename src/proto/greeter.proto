@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.dubbo.api";
+option java_outer_classname = "GreeterProto";
+
+package com.example.dubbo.api;
+
+// 定义问候服务
+service GreeterService {
+  // 简单RPC：单向问候
+  rpc SayHello (HelloRequest) returns (HelloReply);
+  
+  // 服务端流式RPC：获取多条问候消息
+  rpc SayHelloServerStream (HelloRequest) returns (stream HelloReply);
+  
+  // 客户端流式RPC：发送多条消息，返回一条汇总消息
+  rpc SayHelloClientStream (stream HelloRequest) returns (HelloReply);
+  
+  // 双向流式RPC：双向流通信
+  rpc SayHelloBidirectionalStream (stream HelloRequest) returns (stream HelloReply);
+  
+  // 获取用户信息
+  rpc GetUserInfo (UserRequest) returns (UserReply);
+}
+
+// 问候请求消息
+message HelloRequest {
+  string name = 1;
+  int32 age = 2;
+  repeated string hobbies = 3;
+}
+
+// 问候响应消息
+message HelloReply {
+  string message = 1;
+  int64 timestamp = 2;
+  string server = 3;
+}
+
+// 用户请求消息
+message UserRequest {
+  int64 userId = 1;
+}
+
+// 用户响应消息
+message UserReply {
+  int64 userId = 1;
+  string username = 2;
+  string email = 3;
+  string phone = 4;
+  Address address = 5;
+}
+
+// 地址信息
+message Address {
+  string city = 1;
+  string street = 2;
+  string zipCode = 3;
+}
